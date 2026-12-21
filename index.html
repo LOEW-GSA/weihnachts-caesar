@@ -173,7 +173,7 @@ footer{max-width:1000px;margin:0 auto;padding:18px 16px 40px;font-size:14px;colo
 </div>
 </div>
 <footer>
-<p>v1.1 · Konzept und Umsetzung: Arne Loewenich · Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a></p>
+<p>v1.1.1 · Konzept und Umsetzung: Arne Loewenich · Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a></p>
 <p class="ki">Erstellt mit Unterstützung von KI (Claude, Anthropic); inhaltlich geprüft und verantwortet von Arne Loewenich. Keine fremden Texte, Bilder oder Schriften eingebettet. · <a href="impressum.html">Impressum und Datenschutz</a></p>
 </footer>
 <script>
@@ -188,7 +188,7 @@ const ring=(r,cls,fill,txt)=>{let s=`<circle cx="160" cy="160" r="${r}" fill="${
  for(let i=0;i<26;i++){const a=i*360/26;s+=`<text x="160" y="${160-r+26}" transform="rotate(${a} 160 160)" text-anchor="middle" font-size="18" font-weight="700" fill="${txt}" font-family="ui-monospace,Menlo,Consolas,monospace">${A[i]}</text>`;
  s+=`<line x1="160" y1="${160-r}" x2="160" y2="${160-r+6}" transform="rotate(${a+180/26} 160 160)" stroke="var(--line)"/>`}
  return s};
-svg.innerHTML=`<g>${ring(156,'o','var(--panel)','var(--ink)')}</g><g id="inner">${ring(118,'i','var(--bg)','var(--redt)')}<circle cx="160" cy="160" r="80" fill="#910800"/><text x="160" y="152" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Schlüssel</text><text id="svgk" x="160" y="190" text-anchor="middle" fill="#fff" font-size="40" font-weight="800">3</text></g><path d="M160 2 l-9 -0 l9 14 l9 -14z" fill="#d9a521"/>`;
+svg.innerHTML=`<g>${ring(156,'o','var(--panel)','var(--ink)')}</g><g id="inner">${ring(118,'i','var(--bg)','var(--redt)')}</g><circle cx="160" cy="160" r="80" fill="#910800"/><text x="160" y="152" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Schlüssel</text><text id="svgk" x="160" y="190" text-anchor="middle" fill="#fff" font-size="40" font-weight="800">3</text><path d="M160 2 l-9 -0 l9 14 l9 -14z" fill="#d9a521"/>`;
 const inner=document.getElementById('inner'),svgk=document.getElementById('svgk');
 const slider=document.getElementById('slider'),keyv=document.getElementById('keyv'),tab=document.getElementById('tab');
 let key=3,turns=0;
@@ -198,8 +198,7 @@ function setKey(k,dir){
  if(dir===-1&&old===0&&key===25)turns--;
  const deg=-(key+turns*26)*360/26;
  inner.style.transform=`rotate(${deg}deg)`;inner.style.transformOrigin='160px 160px';
- svgk.style.transform=`rotate(${-deg}deg)`;svgk.style.transformOrigin='160px 178px';
- slider.value=key;keyv.textContent=key;
+ slider.value=key;keyv.textContent=key;svgk.textContent=key;
  document.getElementById('exA').textContent=shift('A',key);
  document.getElementById('exX').textContent=shift('X',key);
  tab.innerHTML=`<tr><th>Klartext</th>${[...A].map(c=>`<td>${c}</td>`).join('')}</tr><tr><th>Geheimtext</th>${[...A].map(c=>`<td>${shift(c,key)}</td>`).join('')}</tr>`;

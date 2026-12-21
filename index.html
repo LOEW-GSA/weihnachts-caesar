@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geheimpost vom Nordpol</title>
+<meta name="claude:search" content="Weihnachtliche Lernseite zur Cäsar-Verschlüsselung für Klasse 6. Mit einer drehbaren Cäsar-Scheibe, einem Spiel mit Geschichte, fünf Levels, Punkten, Zeitbonus und Urkunde, in dem verschlüsselte Weihnachtsbotschaften geknackt werden, und einem Feld zum Verschlüsseln eines eigenen Weihnachtswunsches. Rot-grüne Gestaltung mit großen Touch-Knöpfen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1c1a19,#f1ede8);--red:#910800;--redt:light-dark(#910800,#ff8a7a);--green:light-dark(#0f4d3a,#7fd1ad);--gold:#d9a521;--panel:light-dark(#f3f6f4,#1b2320);--line:light-dark(#d5dcd8,#33403b);--ok:light-dark(#0f6b3e,#7fe0a8);--bad:light-dark(#a3261a,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:22px 16px 26px}
+header div,main section{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 8px}
+header p{margin:0;max-width:62ch;font-size:17px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+nav a{color:#fff;background:rgba(255,255,255,.16);border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+main{padding:0 16px 40px}
+section{padding:30px 0;border-bottom:2px solid var(--line)}
+h2{font-size:clamp(24px,4.5vw,32px);line-height:1.1;margin:0 0 6px;color:var(--redt)}
+.lead{margin:0 0 18px;max-width:65ch}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--green);color:var(--bg);font-size:20px;margin-right:8px;vertical-align:3px}
+button{font:inherit;font-weight:700;min-height:48px;min-width:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--green);color:var(--bg);cursor:pointer;touch-action:manipulation}
+button.alt{background:transparent;color:var(--green)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=text],textarea{font:inherit;font-size:18px;width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.disc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:720px){.disc{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:none}
+#inner{transition:transform .35s ease}
+@media(prefers-reduced-motion:reduce){#inner{transition:none}}
+.key{font-size:64px;font-weight:800;color:var(--redt);line-height:1;text-align:center}
+.keylbl{text-align:center;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center}
+.row button{font-size:26px;flex:none}
+.ab{margin-top:18px;overflow-x:auto;padding-bottom:6px}
+.ab table{border-collapse:collapse;font:700 16px/1 ui-monospace,Menlo,Consolas,monospace}
+.ab td{border:1px solid var(--line);width:28px;height:32px;text-align:center}
+.ab th{font:600 13px system-ui,sans-serif;text-align:left;padding-right:8px;white-space:nowrap}
+.ab tr:last-child td{color:var(--redt);background:var(--panel)}
+.cards{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:16px;padding:16px;border:2px solid transparent}
+.card.done{border-color:var(--ok)}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--green)}
+.code{font:700 clamp(19px,3.6vw,24px)/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--redt);margin:4px 0 12px;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fb{min-height:1.5em;margin-top:8px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.stars{font-size:28px;letter-spacing:4px;color:var(--gold)}
+.win{display:none;background:var(--green);color:var(--bg);border-radius:16px;padding:16px;font-weight:700;font-size:19px;margin-top:16px}
+.win.show{display:block}
+.out{font:700 22px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--redt);background:var(--panel);border-radius:12px;padding:14px;min-height:60px;overflow-wrap:anywhere;margin:12px 0}
+.small{font-size:14px;opacity:.85}
+.task{background:var(--panel);border-left:5px solid var(--gold);padding:12px 14px;border-radius:8px;margin-top:16px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.hud b{display:block;font-size:36px;line-height:1;color:var(--redt)}
+.gifts{display:flex;gap:8px}
+.gift{width:44px;height:44px;opacity:.25;filter:grayscale(1);transition:transform .4s,opacity .4s}
+.gift.on{opacity:1;filter:none;transform:scale(1.15) rotate(-6deg)}
+.lvl{font-weight:800;color:var(--green);font-size:15px;margin-bottom:4px}
+.timer{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.big{font-size:20px}
+.pop{position:fixed;top:-40px;pointer-events:none;font-size:28px;color:var(--gold);animation:fall 2.2s ease-in forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .3s 2}
+.win h3{font-size:26px;margin:0 0 6px}
+.win input{margin:10px 0;color:var(--ink)}
+.cert{display:none;border:4px double var(--gold);border-radius:16px;padding:18px;text-align:center;background:var(--bg);color:var(--ink);margin-top:10px}
+@media(prefers-reduced-motion:reduce){.pop{display:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Geheimpost vom Nordpol</h1>
+<p>Alarm in der Wichtelwerkstatt! Der Frostkobold Knirps hat fünf Geschenke versteckt und die Verstecke mit der Cäsar-Verschlüsselung geheim gemacht. Nur wer die Botschaften knackt, rettet Weihnachten. Hilfst du den Wichteln?</p>
+<nav><a href="#scheibe">1 Training</a><a href="#raetsel">2 Rettungsmission</a><a href="#wunsch">3 Geheimer Wunsch</a></nav>
+</div></header>
+<main>
+
+<section id="scheibe">
+<h2><span class="num">1</span>Training: die Cäsar-Scheibe</h2>
+<p class="lead">Außen steht der <b>Klartext</b>, innen der <b>Geheimtext</b> (rot). Dreh die innere Scheibe mit den Knöpfen oder dem Regler. Der Schlüssel sagt, um wie viele Stellen das Alphabet verschoben ist.</p>
+<div class="disc">
+<svg id="svg" viewBox="0 0 320 320" aria-label="Cäsar-Scheibe"></svg>
+<div>
+<div class="keylbl">Schlüssel</div>
+<div class="key" id="keyv">3</div>
+<div class="row" style="margin-top:12px">
+<button class="alt" id="minus" aria-label="Schlüssel kleiner">−</button>
+<input type="range" id="slider" min="0" max="25" value="3" aria-label="Schlüssel">
+<button class="alt" id="plus" aria-label="Schlüssel größer">+</button>
+</div>
+<p class="small">Beispiel: Bei Schlüssel 3 wird aus <b>A</b> ein <b id="exA">D</b>, aus <b>X</b> wird <b id="exX">A</b>.</p>
+</div>
+</div>
+<div class="ab"><table id="tab"></table></div>
+</section>
+
+<section id="raetsel">
+<h2><span class="num">2</span>Rettungsmission: fünf Geschenke</h2>
+<p class="lead">Jede Botschaft von Knirps ist mit dem <b>Schlüssel 3</b> verschlüsselt. Geh bei jedem Buchstaben 3 Stellen <b>zurück</b> (aus D wird A). Pro geknackter Botschaft gibt es <b>100 Punkte</b>, dazu <b>+50 Blitz-Bonus</b>, wenn du schneller bist als die Sanduhr, und <b>+50</b>, wenn du keinen Tipp brauchst.</p>
+<div class="hud"><div><span class="small">Punkte</span><b id="score">0</b></div><div class="gifts" id="gifts"></div></div>
+<div id="game"></div>
+<div class="win" id="win"></div>
+<div class="task"><b>Fürs Heft:</b> Warum ist die Cäsar-Verschlüsselung nicht besonders sicher? Wie viele verschiedene Schlüssel gibt es überhaupt?</div>
+</section>
+
+<section id="wunsch">
+<h2><span class="num">3</span>Dein geheimer Weihnachtswunsch</h2>
+<p class="lead">Schreib deinen Wunsch auf, wähle einen Schlüssel und verschlüssle ihn. Gib den Geheimtext und den Schlüssel deinem Nachbarn oder deiner Nachbarin: Kann er oder sie ihn entschlüsseln?</p>
+<label for="wish"><b>Klartext</b></label>
+<textarea id="wish" placeholder="Ich wünsche mir …"></textarea>
+<div class="row" style="margin-top:14px;flex-wrap:wrap">
+<b>Schlüssel:</b>
+<button class="alt" id="wminus" aria-label="Schlüssel kleiner">−</button>
+<span class="key" style="font-size:40px;min-width:56px" id="wkey">3</span>
+<button class="alt" id="wplus" aria-label="Schlüssel größer">+</button>
+</div>
+<div class="acts">
+<button id="enc">Verschlüsseln</button>
+<button class="alt" id="dec">Entschlüsseln</button>
+<button class="alt" id="copy">Kopieren</button>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+<p class="small">Umlaute werden ersetzt: Ä → AE, Ö → OE, Ü → UE, ß → SS. Satzzeichen und Leerzeichen bleiben stehen.</p>
+</section>
+</main>
+
+<script>
+{
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const norm=t=>t.toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/ẞ/g,'SS');
+const shift=(t,k)=>norm(t).replace(/[A-Z]/g,c=>A[(A.indexOf(c)+k+26)%26]);
+
+// 1 Scheibe
+const svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
+const ring=(r,cls,fill,txt)=>{let s=`<circle cx="160" cy="160" r="${r}" fill="${fill}" stroke="var(--line)" stroke-width="2"/>`;
+ for(let i=0;i<26;i++){const a=i*360/26;s+=`<text x="160" y="${160-r+26}" transform="rotate(${a} 160 160)" text-anchor="middle" font-size="18" font-weight="700" fill="${txt}" font-family="ui-monospace,Menlo,Consolas,monospace">${A[i]}</text>`;
+ s+=`<line x1="160" y1="${160-r}" x2="160" y2="${160-r+6}" transform="rotate(${a+180/26} 160 160)" stroke="var(--line)"/>`}
+ return s};
+svg.innerHTML=`<g>${ring(156,'o','var(--panel)','var(--ink)')}</g><g id="inner">${ring(118,'i','var(--bg)','var(--redt)')}<circle cx="160" cy="160" r="80" fill="#910800"/><text x="160" y="152" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Schlüssel</text><text id="svgk" x="160" y="190" text-anchor="middle" fill="#fff" font-size="40" font-weight="800">3</text></g><path d="M160 2 l-9 -0 l9 14 l9 -14z" fill="#d9a521"/>`;
+const inner=document.getElementById('inner'),svgk=document.getElementById('svgk');
+const slider=document.getElementById('slider'),keyv=document.getElementById('keyv'),tab=document.getElementById('tab');
+let key=3,turns=0;
+function setKey(k,dir){
+ const old=key;key=(k+26)%26;
+ if(dir===1&&old===25&&key===0)turns++;
+ if(dir===-1&&old===0&&key===25)turns--;
+ const deg=-(key+turns*26)*360/26;
+ inner.style.transform=`rotate(${deg}deg)`;inner.style.transformOrigin='160px 160px';
+ svgk.style.transform=`rotate(${-deg}deg)`;svgk.style.transformOrigin='160px 178px';
+ slider.value=key;keyv.textContent=key;
+ document.getElementById('exA').textContent=shift('A',key);
+ document.getElementById('exX').textContent=shift('X',key);
+ tab.innerHTML=`<tr><th>Klartext</th>${[...A].map(c=>`<td>${c}</td>`).join('')}</tr><tr><th>Geheimtext</th>${[...A].map(c=>`<td>${shift(c,key)}</td>`).join('')}</tr>`;
+}
+document.getElementById('plus').onclick=()=>setKey(key+1,1);
+document.getElementById('minus').onclick=()=>setKey(key-1,-1);
+slider.oninput=()=>{turns=0;setKey(+slider.value,0)};
+setKey(3,0);
+
+// 2 Rettungsmission
+const P=[
+ ['Das erste Versteck','STERN','Knirps hat das Geschenk dort versteckt, wo es am Himmel funkelt.'],
+ ['Gruß vom Kobold','FROHE WEIHNACHTEN','Knirps ist eigentlich gar nicht so böse.'],
+ ['Spur im Garten','DER SCHNEE IST WEISS','Die Fußspuren führen hinaus in den Garten.'],
+ ['In der Küche','KEKSE STEHEN AUF DEM TISCH','Das vierte Geschenk duftet nach Zimt.'],
+ ['Das letzte Geschenk','DIE KERZEN AM BAUM LEUCHTEN HELL','Das letzte Geschenk liegt unter dem Weihnachtsbaum.']
+];
+const LIMIT=[40,60,75,90,100];
+const giftCol=['#910800','#0f4d3a','#d9a521','#2a5d9f','#7a3d9a'];
+const giftSvg=c=>`<svg class="gift" viewBox="0 0 44 44"><rect x="5" y="17" width="34" height="23" rx="3" fill="${c}"/><rect x="3" y="11" width="38" height="9" rx="2" fill="${c}" stroke="#fff" stroke-width="1"/><rect x="19" y="11" width="6" height="29" fill="#f4d35e"/><path d="M22 11c-6-9-14-4-8 0M22 11c6-9 14-4 8 0" fill="none" stroke="#f4d35e" stroke-width="3"/></svg>`;
+const gifts=document.getElementById('gifts');gifts.innerHTML=giftCol.map(giftSvg).join('');
+const game=document.getElementById('game'),scoreEl=document.getElementById('score'),win=document.getElementById('win');
+let lvl=0,score=0,tip=false,left=0,timer=null;
+const clean=t=>norm(t).replace(/[^A-Z]/g,'');
+function burst(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='pop';s.textContent=['★','❄','✦'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';s.style.color=giftCol[i%5];document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
+function level(){
+ clearInterval(timer);tip=false;left=LIMIT[lvl];
+ const [t,p]=P[lvl];
+ game.innerHTML=`<div class="card"><div class="lvl">Level ${lvl+1} von 5 · ${t}</div>
+ <div class="code">${shift(p,3)}</div>
+ <div class="small">Blitz-Bonus: noch <b id="sec">${left}</b> Sekunden</div><div class="timer"><i id="bar"></i></div>
+ <label class="small" for="ans">Dein Klartext:</label>
+ <input type="text" id="ans" autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <div class="acts"><button id="chk">Knacken!</button><button class="alt" id="tip">Tipp (−50)</button></div>
+ <div class="fb" id="fb" aria-live="polite"></div></div>`;
+ const bar=document.getElementById('bar'),sec=document.getElementById('sec');
+ timer=setInterval(()=>{left--;sec.textContent=Math.max(left,0);bar.style.width=Math.max(0,left/LIMIT[lvl]*100)+'%';if(left<=0){clearInterval(timer);sec.parentNode.textContent='Blitz-Bonus verpasst. Kein Problem, du kannst trotzdem weitermachen!'}},1000);
+ document.getElementById('chk').onclick=check;
+ document.getElementById('ans').onkeydown=e=>{if(e.key==='Enter')check()};
+ document.getElementById('tip').onclick=()=>{tip=true;const w=p.split(' ')[0],f=document.getElementById('fb');f.className='fb';f.textContent=w.length<p.length?`Tipp: Das erste Wort heißt „${w}“.`:`Tipp: Der erste Buchstabe ist ${w[0]}.`};
+}
+function check(){
+ const f=document.getElementById('fb'),a=clean(document.getElementById('ans').value),s=clean(P[lvl][1]);
+ if(!a){f.className='fb bad';f.textContent='Schreib zuerst deinen Klartext ins Feld.';return}
+ if(a!==s){let k=0;while(k<a.length&&a[k]===s[k])k++;f.className='fb bad';f.textContent=k>0?`Fast! Die ersten ${k} Buchstaben stimmen.`:'Noch nicht. Geh bei jedem Buchstaben 3 Stellen zurück.';const c=game.firstChild;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return}
+ clearInterval(timer);
+ let pts=100,msg=['+100'];if(left>0){pts+=50;msg.push('+50 Blitz')}if(!tip){pts+=50;msg.push('+50 ohne Tipp')}
+ score+=pts;scoreEl.textContent=score;gifts.children[lvl].classList.add('on');burst(24);
+ const last=lvl===4;
+ game.innerHTML=`<div class="card done"><div class="lvl">Geschenk ${lvl+1} gerettet!</div><p class="big"><b>${P[lvl][1]}</b></p><p>${P[lvl][2]}</p><p><b>${msg.join(' · ')}</b></p><button id="next">${last?'Zur Belohnung':'Nächstes Level'}</button></div>`;
+ document.getElementById('next').onclick=()=>{if(last)finish();else{lvl++;level()}};
+}
+function finish(){
+ const r=score>=850?'Meisterwichtel':score>=650?'Oberwichtel':'Wichtel-Lehrling';
+ game.innerHTML='';burst(60);
+ win.innerHTML=`<h3>Weihnachten ist gerettet!</h3><p>Alle fünf Geschenke liegen wieder unter dem Baum. Du hast <b>${score} von 1000 Punkten</b> und bist jetzt <b>${r}</b>.</p>
+ <label for="nm">Dein Name für die Urkunde:</label><input type="text" id="nm" style="text-transform:none"><button class="alt" style="background:var(--bg)" id="mk">Urkunde zeigen</button>
+ <div class="cert" id="cert"></div><p class="small" style="margin-top:10px">Noch Zeit? Mach weiter mit Teil 3 und verschlüssle deinen eigenen Wunsch.</p>`;
+ win.classList.add('show');
+ document.getElementById('mk').onclick=()=>{const c=document.getElementById('cert');c.style.display='block';c.innerHTML='<div class="small">Urkunde</div><div style="font-size:26px;font-weight:800;color:var(--redt)"></div><div>hat als <b></b> mit '+score+' Punkten Weihnachten gerettet.</div>';c.children[1].textContent=document.getElementById('nm').value||'Geheimagent*in';c.querySelector('b').textContent=r;burst(20)};
+}
+level();
+
+// 3 Wunsch
+let wk=3;const wkey=document.getElementById('wkey'),out=document.getElementById('out'),wish=document.getElementById('wish');
+let mode=1;
+const run=()=>{out.textContent=wish.value.trim()?shift(wish.value,mode*wk):''};
+document.getElementById('wplus').onclick=()=>{wk=wk%25+1;wkey.textContent=wk;run()};
+document.getElementById('wminus').onclick=()=>{wk=wk<=1?25:wk-1;wkey.textContent=wk;run()};
+document.getElementById('enc').onclick=()=>{mode=1;run()};
+document.getElementById('dec').onclick=()=>{mode=-1;run()};
+wish.oninput=run;
+document.getElementById('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(out.textContent);b.textContent='Kopiert'}catch(x){b.textContent='Bitte markieren'}setTimeout(()=>b.textContent='Kopieren',1500)};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

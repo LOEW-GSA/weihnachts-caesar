@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  Geheimpost vom Nordpol – Lernseite zur Cäsar-Verschlüsselung (Informatik, Klasse 6), v1.0
+  Konzept und Umsetzung: Arne Loewenich, Gymnasium Siegburg Alleestraße
+  Lizenz: CC BY-NC-SA 4.0 – https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de
+  Erstellt mit Unterstützung von KI (Claude, Anthropic); inhaltlich geprüft und verantwortet von Arne Loewenich.
+  Keine fremden Texte, Bilder oder Schriften eingebettet (Systemschriften, eigene SVG-Grafiken).
+-->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -72,6 +79,7 @@ svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:none}
 .win input{margin:10px 0;color:var(--ink)}
 .cert{display:none;border:4px double var(--gold);border-radius:16px;padding:18px;text-align:center;background:var(--bg);color:var(--ink);margin-top:10px}
 @media(prefers-reduced-motion:reduce){.pop{display:none}.shake{animation:none}}
+footer{max-width:1000px;margin:0 auto;padding:18px 16px 40px;font-size:14px;color:var(--ink);opacity:.85}footer p{margin:0 0 6px}footer .ki{font-size:11px}footer a{color:var(--redt)}
 </style>
 </head>
 <body>
@@ -130,7 +138,10 @@ svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:none}
 <p class="small">Umlaute werden ersetzt: Ä → AE, Ö → OE, Ü → UE, ß → SS. Satzzeichen und Leerzeichen bleiben stehen.</p>
 </section>
 </main>
-
+<footer>
+<p>v1.0 · Konzept und Umsetzung: Arne Loewenich · Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a></p>
+<p class="ki">Erstellt mit Unterstützung von KI (Claude, Anthropic); inhaltlich geprüft und verantwortet von Arne Loewenich. Keine fremden Texte, Bilder oder Schriften eingebettet. · <a href="impressum.html">Impressum und Datenschutz</a></p>
+</footer>
 <script>
 {
 const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -214,7 +225,7 @@ function finish(){
  <label for="nm">Dein Name für die Urkunde:</label><input type="text" id="nm" style="text-transform:none"><button class="alt" style="background:var(--bg)" id="mk">Urkunde zeigen</button>
  <div class="cert" id="cert"></div><p class="small" style="margin-top:10px">Noch Zeit? Mach weiter mit Teil 3 und verschlüssle deinen eigenen Wunsch.</p>`;
  win.classList.add('show');
- document.getElementById('mk').onclick=()=>{const c=document.getElementById('cert');c.style.display='block';c.innerHTML='<div class="small">Urkunde</div><div style="font-size:26px;font-weight:800;color:var(--redt)"></div><div>hat als <b></b> mit '+score+' Punkten Weihnachten gerettet.</div>';c.children[1].textContent=document.getElementById('nm').value||'Geheimagent*in';c.querySelector('b').textContent=r;burst(20)};
+ document.getElementById('mk').onclick=()=>{const c=document.getElementById('cert');c.style.display='block';c.innerHTML='<div class="small">Urkunde</div><div style="font-size:26px;font-weight:800;color:var(--redt)"></div><div>hat als <b></b> mit '+score+' Punkten Weihnachten gerettet.</div><div style="font-size:11px;margin-top:8px">Konzept und Umsetzung: Arne Loewenich · CC BY-NC-SA 4.0</div>';c.children[1].textContent=document.getElementById('nm').value||'Geheimagent*in';c.querySelector('b').textContent=r;burst(20)};
 }
 level();
 

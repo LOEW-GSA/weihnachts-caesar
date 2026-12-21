@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Geheimpost vom Nordpol – Lernseite zur Cäsar-Verschlüsselung (Informatik, Klasse 6), v1.0
+  Geheimpost vom Nordpol – Lernseite zur Cäsar-Verschlüsselung (Informatik, Klasse 6), v1.1
   Konzept und Umsetzung: Arne Loewenich, Gymnasium Siegburg Alleestraße
   Lizenz: CC BY-NC-SA 4.0 – https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de
   Erstellt mit Unterstützung von KI (Claude, Anthropic); inhaltlich geprüft und verantwortet von Arne Loewenich.
@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geheimpost vom Nordpol</title>
-<meta name="claude:search" content="Weihnachtliche Lernseite zur Cäsar-Verschlüsselung für Klasse 6. Mit einer drehbaren Cäsar-Scheibe, einem Spiel mit Geschichte, fünf Levels, Punkten, Zeitbonus und Urkunde, in dem verschlüsselte Weihnachtsbotschaften geknackt werden, und einem Feld zum Verschlüsseln eines eigenen Weihnachtswunsches. Rot-grüne Gestaltung mit großen Touch-Knöpfen.">
+<meta name="claude:search" content="Weihnachtliche Lernseite zur Cäsar-Verschlüsselung für Klasse 6. Mit einer drehbaren Cäsar-Scheibe, einem Spiel mit Geschichte, zehn Levels, Punkten, Zeitbonus und Urkunde, in dem verschlüsselte Weihnachtsbotschaften geknackt werden, und einem Feld zum Verschlüsseln eines eigenen Weihnachtswunsches. Rot-grüne Gestaltung mit großen Touch-Knöpfen.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1c1a19,#f1ede8);--red:#910800;--redt:light-dark(#910800,#ff8a7a);--green:light-dark(#0f4d3a,#7fd1ad);--gold:#d9a521;--panel:light-dark(#f3f6f4,#1b2320);--line:light-dark(#d5dcd8,#33403b);--ok:light-dark(#0f6b3e,#7fe0a8);--bad:light-dark(#a3261a,#ff9c8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -64,8 +64,8 @@ svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:none}
 .task{background:var(--panel);border-left:5px solid var(--gold);padding:12px 14px;border-radius:8px;margin-top:16px}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border-radius:16px;padding:12px 16px;margin-bottom:16px}
 .hud b{display:block;font-size:36px;line-height:1;color:var(--redt)}
-.gifts{display:flex;gap:8px}
-.gift{width:44px;height:44px;opacity:.25;filter:grayscale(1);transition:transform .4s,opacity .4s}
+.gifts{display:flex;gap:6px;flex-wrap:wrap}
+.gift{width:34px;height:34px;opacity:.25;filter:grayscale(1);transition:transform .4s,opacity .4s}
 .gift.on{opacity:1;filter:none;transform:scale(1.15) rotate(-6deg)}
 .lvl{font-weight:800;color:var(--green);font-size:15px;margin-bottom:4px}
 .timer{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
@@ -80,6 +80,26 @@ svg{width:100%;max-width:420px;display:block;margin:0 auto;touch-action:none}
 .cert{display:none;border:4px double var(--gold);border-radius:16px;padding:18px;text-align:center;background:var(--bg);color:var(--ink);margin-top:10px}
 @media(prefers-reduced-motion:reduce){.pop{display:none}.shake{animation:none}}
 footer{max-width:1000px;margin:0 auto;padding:18px 16px 40px;font-size:14px;color:var(--ink);opacity:.85}footer p{margin:0 0 6px}footer .ki{font-size:11px}footer a{color:var(--redt)}
+.story{background:var(--bg);border-left:5px solid var(--red);padding:10px 12px;border-radius:8px;margin:8px 0 12px}
+.tool{background:var(--bg);border:2px dashed var(--gold);border-radius:12px;padding:12px;margin:12px 0}
+.tool .code{margin:6px 0}
+.bars{display:grid;gap:4px;margin-top:8px}
+.bars div{display:flex;align-items:center;gap:8px;font:700 16px ui-monospace,Menlo,Consolas,monospace}
+.bars i{display:block;height:18px;background:var(--gold);border-radius:4px}
+.boss{border:3px solid var(--red)}
+#cv{position:fixed;inset:0;z-index:20;background:var(--red);overflow:auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+#cv[hidden]{display:none}
+.cvbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:760px;margin:0 auto 10px}
+.cvbar button{background:#fff;color:#910800;border-color:#fff}.cvbar button.alt{background:transparent;color:#fff}
+.cvhint{color:#fff;text-align:center;max-width:640px;margin:0 auto 12px;font-size:15px}
+.cvpaper{max-width:760px;margin:0 auto;background:#fff;color:#1c1a19;border:10px double #d9a521;border-radius:14px;padding:30px 20px;text-align:center}
+.cvtitle{font-size:clamp(40px,9vw,64px);font-weight:800;color:#910800;line-height:1.05;margin:6px 0 14px}
+.cvname{font-size:clamp(28px,6vw,40px);font-weight:800;color:#0f4d3a;border-bottom:2px solid #d9a521;display:inline-block;padding:4px 20px;margin:10px 0}
+.cvtext{font-size:19px;max-width:520px;margin:10px auto}
+.cvsmall{font-size:15px;color:#555}
+.cvgifts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:16px 0}.cvgifts .gift{opacity:1;filter:none;width:36px;height:36px}
+.cvlic{font-size:11px;color:#666;margin-top:16px}
+@media print{body>*:not(#cv){display:none!important}#cv{position:static;background:#fff;padding:0}.cvbar,.cvhint{display:none}.cvpaper{border-color:#d9a521;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:12mm}}
 </style>
 </head>
 <body>
@@ -110,12 +130,12 @@ footer{max-width:1000px;margin:0 auto;padding:18px 16px 40px;font-size:14px;colo
 </section>
 
 <section id="raetsel">
-<h2><span class="num">2</span>Rettungsmission: fünf Geschenke</h2>
-<p class="lead">Jede Botschaft von Knirps ist mit dem <b>Schlüssel 3</b> verschlüsselt. Geh bei jedem Buchstaben 3 Stellen <b>zurück</b> (aus D wird A). Pro geknackter Botschaft gibt es <b>100 Punkte</b>, dazu <b>+50 Blitz-Bonus</b>, wenn du schneller bist als die Sanduhr, und <b>+50</b>, wenn du keinen Tipp brauchst.</p>
-<div class="hud"><div><span class="small">Punkte</span><b id="score">0</b></div><div class="gifts" id="gifts"></div></div>
+<h2><span class="num">2</span>Rettungsmission: zehn Geschenke</h2>
+<p class="lead">Zehn Botschaften, zehn versteckte Geschenke. Am Anfang benutzt Knirps den <b>Schlüssel 3</b>, später wird er schlauer. Pro geknackter Botschaft gibt es <b>100 Punkte</b>, dazu <b>+50 Blitz-Bonus</b>, wenn du schneller bist als die Sanduhr, und <b>+50</b>, wenn du keinen Tipp brauchst. Dein Spielstand bleibt erhalten, wenn die Seite neu lädt.</p>
+<div class="hud"><div><span class="small">Punkte</span><b id="score">0</b></div><div class="gifts" id="gifts"></div><button class="alt" id="reset" style="min-height:44px;font-size:14px">Neu starten</button></div>
 <div id="game"></div>
 <div class="win" id="win"></div>
-<div class="task"><b>Fürs Heft:</b> Warum ist die Cäsar-Verschlüsselung nicht besonders sicher? Wie viele verschiedene Schlüssel gibt es überhaupt?</div>
+<div class="task"><b>Fürs Heft:</b> 1. Wie viele verschiedene Schlüssel gibt es bei der Cäsar-Verschlüsselung? 2. Nenne zwei Tricks, mit denen du eine Botschaft auch ohne Schlüssel knacken kannst. 3. Warum ist die Cäsar-Verschlüsselung deshalb nicht sicher?</div>
 </section>
 
 <section id="wunsch">
@@ -138,8 +158,22 @@ footer{max-width:1000px;margin:0 auto;padding:18px 16px 40px;font-size:14px;colo
 <p class="small">Umlaute werden ersetzt: Ä → AE, Ö → OE, Ü → UE, ß → SS. Satzzeichen und Leerzeichen bleiben stehen.</p>
 </section>
 </main>
+<div id="cv" hidden role="dialog" aria-label="Urkunde">
+<div class="cvbar"><button id="cvprint">Drucken / als PDF sichern</button><button class="alt" id="cvclose">Schließen</button></div>
+<p class="cvhint" id="cvhint">Auf dem iPad: „Drucken“ tippen, dann oben auf das Teilen-Symbol und „In Dateien sichern“ wählen. Das speichert die Urkunde als PDF. Du kannst auch einfach ein Bildschirmfoto machen.</p>
+<div class="cvpaper">
+<div class="cvsmall">Wichtelwerkstatt am Nordpol</div>
+<div class="cvtitle">Urkunde</div>
+<div class="cvsmall">Hiermit wird bestätigt, dass</div>
+<div class="cvname" id="cvname"></div>
+<div class="cvtext">als <b id="cvrank"></b> mit <b id="cvscore"></b> Punkten alle zehn Geheimbotschaften des Frostkobolds Knirps geknackt und damit Weihnachten gerettet hat.</div>
+<div class="cvgifts" id="cvgifts"></div>
+<div class="cvsmall" id="cvdate"></div>
+<div class="cvlic">Geheimpost vom Nordpol · Konzept und Umsetzung: Arne Loewenich · CC BY-NC-SA 4.0</div>
+</div>
+</div>
 <footer>
-<p>v1.0 · Konzept und Umsetzung: Arne Loewenich · Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a></p>
+<p>v1.1 · Konzept und Umsetzung: Arne Loewenich · Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a></p>
 <p class="ki">Erstellt mit Unterstützung von KI (Claude, Anthropic); inhaltlich geprüft und verantwortet von Arne Loewenich. Keine fremden Texte, Bilder oder Schriften eingebettet. · <a href="impressum.html">Impressum und Datenschutz</a></p>
 </footer>
 <script>
@@ -176,57 +210,94 @@ slider.oninput=()=>{turns=0;setKey(+slider.value,0)};
 setKey(3,0);
 
 // 2 Rettungsmission
+// k = Schlüssel, lim = Sekunden für den Blitz-Bonus, tool = Zusatzwerkzeug
 const P=[
- ['Das erste Versteck','STERN','Knirps hat das Geschenk dort versteckt, wo es am Himmel funkelt.'],
- ['Gruß vom Kobold','FROHE WEIHNACHTEN','Knirps ist eigentlich gar nicht so böse.'],
- ['Spur im Garten','DER SCHNEE IST WEISS','Die Fußspuren führen hinaus in den Garten.'],
- ['In der Küche','KEKSE STEHEN AUF DEM TISCH','Das vierte Geschenk duftet nach Zimt.'],
- ['Das letzte Geschenk','DIE KERZEN AM BAUM LEUCHTEN HELL','Das letzte Geschenk liegt unter dem Weihnachtsbaum.']
+ {t:'Aufwärmen',k:3,lim:40,p:'STERN',s:'Knirps hat seine erste Botschaft mit dem Schlüssel 3 verschlüsselt.',tip:'Der erste Buchstabe ist S.',f:'Das erste Geschenk lag hinter dem funkelnden Stern auf dem Dach.'},
+ {t:'Gruß vom Kobold',k:3,lim:60,p:'FROHE WEIHNACHTEN',s:'Wieder Schlüssel 3. Knirps grüßt euch frech.',tip:'Das erste Wort heißt FROHE.',f:'Knirps ist eigentlich gar nicht so böse.'},
+ {t:'Spur im Garten',k:3,lim:75,p:'DER SCHNEE IST WEISS',s:'Schlüssel 3. Die Fußspuren führen hinaus.',tip:'Das erste Wort heißt DER.',f:'Im Schnee lag Geschenk Nummer drei.'},
+ {t:'Unter dem Baum',k:3,lim:90,p:'DIE KERZEN AM BAUM LEUCHTEN HELL',s:'Schlüssel 3. Das ist die letzte Botschaft mit diesem Schlüssel …',tip:'Das erste Wort heißt DIE.',f:'Geschenk vier gerettet! Aber Knirps schimpft: „Ihr kennt meinen Schlüssel! Ab jetzt nehme ich einen neuen!“'},
+ {t:'Neuer Schlüssel',k:5,lim:120,p:'DAS RENTIER HAT EINE ROTE NASE',s:'Knirps verrät seinen neuen Schlüssel nur als Rätsel: „Mein Schlüssel ist so groß wie die Zahl der Finger an einer Hand.“ Stell die Scheibe oben passend ein!',tip:'Der Schlüssel ist 5. Aus F wird A.',f:'Das Rentier hat Geschenk fünf auf dem Geweih getragen.'},
+ {t:'Das Wochenrätsel',k:7,lim:120,p:'DIE GESCHENKE LIEGEN IM SCHLITTEN',s:'Knirps: „Mein Schlüssel ist so groß wie die Zahl der Tage in einer Woche.“',tip:'Der Schlüssel ist 7. Aus H wird A.',f:'Im Schlitten lag Geschenk sechs, gut versteckt unter einer Decke.'},
+ {t:'Die Probier-Maschine',k:11,lim:150,p:'DER NIKOLAUS PUTZT SEINE STIEFEL',tool:'brute',s:'Knirps verrät den Schlüssel diesmal gar nicht! Aber die Wichtel haben eine Probier-Maschine gebaut. Es gibt nur 25 mögliche Schlüssel. Probier sie durch, bis du lesbaren Text siehst.',tip:'Der Schlüssel ist größer als 10.',f:'Geschenk sieben steckte im Stiefel des Nikolaus. Merke: Weil es nur 25 Schlüssel gibt, kann man einfach alle ausprobieren.'},
+ {t:'Der Trick mit dem ersten Wort',k:10,lim:150,p:'DER WEIHNACHTSBAUM STEHT IM WOHNZIMMER',s:'Keine Maschine mehr, Knirps hat sie kaputt gemacht! Aber die Wichtel wissen: Knirps fängt seine Botschaften fast immer mit DER, DIE oder DAS an. Vergleiche das erste Wort: Um wie viele Stellen ist D verschoben? Dann kennst du den Schlüssel.',tip:'Das erste Wort NOB heißt DER. Von D bis N sind es 10 Schritte.',f:'Geschenk acht hing am Weihnachtsbaum.'},
+ {t:'Der Buchstabenzähler',k:4,lim:180,p:'EIN ENGEL SINGT LEISE EIN LIED VOR DER KIRCHE',tool:'count',s:'Diesmal beginnt die Botschaft nicht mit DER, DIE oder DAS. Ein neuer Trick: In deutschen Texten ist E der häufigste Buchstabe. Zähl, welcher Buchstabe in der Geheimbotschaft am häufigsten vorkommt. Wahrscheinlich steht er für E.',tip:'Am häufigsten kommt I vor. Von E bis I sind es 4 Schritte, der Schlüssel ist also 4.',f:'Geschenk neun lag bei der Kirche. Merke: Häufige Buchstaben verraten den Schlüssel.'},
+ {t:'Endboss: Knirps persönlich',k:8,lim:300,boss:1,p:'LIEBE WICHTEL ICH GEBE AUF ALLE GESCHENKE SIND WIEDER DA FROHES FEST WUENSCHT EUCH KNIRPS',s:'Die letzte und längste Botschaft! Schlüssel unbekannt, keine Maschine. Nutze deine Tricks: Knirps unterschreibt immer mit seinem Namen …',tip:'Das letzte Wort heißt KNIRPS. Von K bis S sind es 8 Schritte.',f:'Knirps gibt auf! Alle Geschenke sind zurück.'}
 ];
-const LIMIT=[40,60,75,90,100];
+const N=P.length,MAX=N*200;
 const giftCol=['#910800','#0f4d3a','#d9a521','#2a5d9f','#7a3d9a'];
 const giftSvg=c=>`<svg class="gift" viewBox="0 0 44 44"><rect x="5" y="17" width="34" height="23" rx="3" fill="${c}"/><rect x="3" y="11" width="38" height="9" rx="2" fill="${c}" stroke="#fff" stroke-width="1"/><rect x="19" y="11" width="6" height="29" fill="#f4d35e"/><path d="M22 11c-6-9-14-4-8 0M22 11c6-9 14-4 8 0" fill="none" stroke="#f4d35e" stroke-width="3"/></svg>`;
-const gifts=document.getElementById('gifts');gifts.innerHTML=giftCol.map(giftSvg).join('');
+const gifts=document.getElementById('gifts');gifts.innerHTML=P.map((_,i)=>giftSvg(giftCol[i%5])).join('');
 const game=document.getElementById('game'),scoreEl=document.getElementById('score'),win=document.getElementById('win');
-let lvl=0,score=0,tip=false,left=0,timer=null;
+const KEY='geheimpost-v11';
+let st={lvl:0,score:0,solved:false};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x.lvl==='number')st=Object.assign(st,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let tip=false,left=0,timer=null;
 const clean=t=>norm(t).replace(/[^A-Z]/g,'');
 function burst(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='pop';s.textContent=['★','❄','✦'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.6+'s';s.style.color=giftCol[i%5];document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
+function hud(){scoreEl.textContent=st.score;[...gifts.children].forEach((g,i)=>g.classList.toggle('on',i<st.lvl+(st.solved?1:0)))}
+function toolHtml(L){
+ const c=shift(L.p,L.k);
+ if(L.tool==='brute')return `<div class="tool"><b>Probier-Maschine:</b> Schlüssel <b id="bk">1</b><input type="range" id="bs" min="1" max="25" value="1" aria-label="Schlüssel ausprobieren"><div class="code" id="bo">${shift(c,-1)}</div></div>`;
+ if(L.tool==='count'){const n={};for(const ch of c.replace(/[^A-Z]/g,''))n[ch]=(n[ch]||0)+1;const top=Object.entries(n).sort((a,b)=>b[1]-a[1]).slice(0,5),m=top[0][1];
+  return `<div class="tool"><b>Buchstabenzähler:</b><button class="alt" id="cnt" style="margin-left:8px">Zählen</button><div class="bars" id="bars" hidden>${top.map(([l,v])=>`<div><span>${l}</span><i style="width:${v/m*60}%"></i><span>${v}×</span></div>`).join('')}</div></div>`}
+ return '';
+}
 function level(){
- clearInterval(timer);tip=false;left=LIMIT[lvl];
- const [t,p]=P[lvl];
- game.innerHTML=`<div class="card"><div class="lvl">Level ${lvl+1} von 5 · ${t}</div>
- <div class="code">${shift(p,3)}</div>
+ clearInterval(timer);tip=false;
+ if(st.lvl>=N){finish();return}
+ if(st.solved){showFound();return}
+ const L=P[st.lvl];left=L.lim;hud();
+ game.innerHTML=`<div class="card${L.boss?' boss':''}"><div class="lvl">Level ${st.lvl+1} von ${N} · ${L.t}</div>
+ <div class="story">${L.s}</div>
+ <div class="code">${shift(L.p,L.k)}</div>${toolHtml(L)}
  <div class="small">Blitz-Bonus: noch <b id="sec">${left}</b> Sekunden</div><div class="timer"><i id="bar"></i></div>
  <label class="small" for="ans">Dein Klartext:</label>
  <input type="text" id="ans" autocomplete="off" autocapitalize="characters" spellcheck="false">
  <div class="acts"><button id="chk">Knacken!</button><button class="alt" id="tip">Tipp (−50)</button></div>
  <div class="fb" id="fb" aria-live="polite"></div></div>`;
  const bar=document.getElementById('bar'),sec=document.getElementById('sec');
- timer=setInterval(()=>{left--;sec.textContent=Math.max(left,0);bar.style.width=Math.max(0,left/LIMIT[lvl]*100)+'%';if(left<=0){clearInterval(timer);sec.parentNode.textContent='Blitz-Bonus verpasst. Kein Problem, du kannst trotzdem weitermachen!'}},1000);
+ timer=setInterval(()=>{left--;sec.textContent=Math.max(left,0);bar.style.width=Math.max(0,left/L.lim*100)+'%';if(left<=0){clearInterval(timer);sec.parentNode.textContent='Blitz-Bonus verpasst. Kein Problem, du kannst trotzdem weitermachen!'}},1000);
  document.getElementById('chk').onclick=check;
  document.getElementById('ans').onkeydown=e=>{if(e.key==='Enter')check()};
- document.getElementById('tip').onclick=()=>{tip=true;const w=p.split(' ')[0],f=document.getElementById('fb');f.className='fb';f.textContent=w.length<p.length?`Tipp: Das erste Wort heißt „${w}“.`:`Tipp: Der erste Buchstabe ist ${w[0]}.`};
+ document.getElementById('tip').onclick=()=>{tip=true;const f=document.getElementById('fb');f.className='fb';f.textContent='Tipp: '+L.tip};
+ const bs=document.getElementById('bs');if(bs)bs.oninput=()=>{document.getElementById('bk').textContent=bs.value;document.getElementById('bo').textContent=shift(shift(L.p,L.k),-bs.value)};
+ const cnt=document.getElementById('cnt');if(cnt)cnt.onclick=()=>{document.getElementById('bars').hidden=false};
 }
+let last='';
 function check(){
- const f=document.getElementById('fb'),a=clean(document.getElementById('ans').value),s=clean(P[lvl][1]);
+ const L=P[st.lvl],f=document.getElementById('fb'),a=clean(document.getElementById('ans').value),s=clean(L.p);
  if(!a){f.className='fb bad';f.textContent='Schreib zuerst deinen Klartext ins Feld.';return}
- if(a!==s){let k=0;while(k<a.length&&a[k]===s[k])k++;f.className='fb bad';f.textContent=k>0?`Fast! Die ersten ${k} Buchstaben stimmen.`:'Noch nicht. Geh bei jedem Buchstaben 3 Stellen zurück.';const c=game.firstChild;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return}
+ if(a!==s){let k=0;while(k<a.length&&a[k]===s[k])k++;f.className='fb bad';f.textContent=k>0?`Fast! Die ersten ${k} Buchstaben stimmen.`:'Noch nicht. Hast du den richtigen Schlüssel?';const c=game.firstChild;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return}
  clearInterval(timer);
  let pts=100,msg=['+100'];if(left>0){pts+=50;msg.push('+50 Blitz')}if(!tip){pts+=50;msg.push('+50 ohne Tipp')}
- score+=pts;scoreEl.textContent=score;gifts.children[lvl].classList.add('on');burst(24);
- const last=lvl===4;
- game.innerHTML=`<div class="card done"><div class="lvl">Geschenk ${lvl+1} gerettet!</div><p class="big"><b>${P[lvl][1]}</b></p><p>${P[lvl][2]}</p><p><b>${msg.join(' · ')}</b></p><button id="next">${last?'Zur Belohnung':'Nächstes Level'}</button></div>`;
- document.getElementById('next').onclick=()=>{if(last)finish();else{lvl++;level()}};
+ st.score+=pts;st.solved=true;last=msg.join(' · ');save();hud();burst(L.boss?50:24);showFound();
+}
+function showFound(){
+ const L=P[st.lvl],end=st.lvl===N-1;hud();
+ game.innerHTML=`<div class="card done"><div class="lvl">Geschenk ${st.lvl+1} gerettet!</div><p class="big"><b>${L.p}</b></p><p>${L.f}</p>${last?`<p><b>${last}</b></p>`:''}<button id="next">${end?'Zur Belohnung':'Nächstes Level'}</button></div>`;
+ document.getElementById('next').onclick=()=>{last='';st.lvl++;st.solved=false;save();level();game.scrollIntoView({block:'start'})};
 }
 function finish(){
- const r=score>=850?'Meisterwichtel':score>=650?'Oberwichtel':'Wichtel-Lehrling';
+ hud();[...gifts.children].forEach(g=>g.classList.add('on'));
+ const r=st.score>=1700?'Meisterwichtel':st.score>=1300?'Oberwichtel':'Wichtel-Lehrling';
  game.innerHTML='';burst(60);
- win.innerHTML=`<h3>Weihnachten ist gerettet!</h3><p>Alle fünf Geschenke liegen wieder unter dem Baum. Du hast <b>${score} von 1000 Punkten</b> und bist jetzt <b>${r}</b>.</p>
- <label for="nm">Dein Name für die Urkunde:</label><input type="text" id="nm" style="text-transform:none"><button class="alt" style="background:var(--bg)" id="mk">Urkunde zeigen</button>
- <div class="cert" id="cert"></div><p class="small" style="margin-top:10px">Noch Zeit? Mach weiter mit Teil 3 und verschlüssle deinen eigenen Wunsch.</p>`;
+ win.innerHTML=`<h3>Weihnachten ist gerettet!</h3><p>Alle ${N} Geschenke liegen wieder unter dem Baum. Du hast <b>${st.score} von ${MAX} Punkten</b> und bist jetzt <b>${r}</b>.</p>
+ <label for="nm">Dein Name für die Urkunde:</label><input type="text" id="nm" style="text-transform:none"><button class="alt" style="background:var(--bg)" id="mk">Urkunde anzeigen</button><p class="small" style="margin-top:10px">Noch Zeit? Mach die Aufgabe fürs Heft und verschlüssle in Teil 3 deinen eigenen Wunsch.</p>`;
  win.classList.add('show');
- document.getElementById('mk').onclick=()=>{const c=document.getElementById('cert');c.style.display='block';c.innerHTML='<div class="small">Urkunde</div><div style="font-size:26px;font-weight:800;color:var(--redt)"></div><div>hat als <b></b> mit '+score+' Punkten Weihnachten gerettet.</div><div style="font-size:11px;margin-top:8px">Konzept und Umsetzung: Arne Loewenich · CC BY-NC-SA 4.0</div>';c.children[1].textContent=document.getElementById('nm').value||'Geheimagent*in';c.querySelector('b').textContent=r;burst(20)};
+ document.getElementById('mk').onclick=()=>showCert(r)
 }
+const cv=document.getElementById('cv');
+function showCert(r){
+ document.getElementById('cvname').textContent=document.getElementById('nm').value.trim()||'Geheimagent*in';
+ document.getElementById('cvrank').textContent=r;document.getElementById('cvscore').textContent=st.score+' von '+MAX;
+ document.getElementById('cvgifts').innerHTML=P.map((_,i)=>giftSvg(giftCol[i%5])).join('');
+ const d=new Date();document.getElementById('cvdate').textContent='Siegburg, '+d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+ cv.hidden=false;cv.scrollTop=0;burst(20);
+}
+document.getElementById('cvclose').onclick=()=>{cv.hidden=true};
+document.getElementById('cvprint').onclick=()=>{try{window.print()}catch(e){}document.getElementById('cvhint').textContent='Falls sich kein Druckfenster öffnet: Mach ein Bildschirmfoto oder nutze im Browser Teilen → Drucken.'};
+document.getElementById('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){st={lvl:0,score:0,solved:false};save();win.classList.remove('show');win.innerHTML='';b.textContent='Neu starten';delete b.dataset.sure;level()}else{b.dataset.sure=1;b.textContent='Wirklich? Nochmal tippen';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='Neu starten'}},3000)}};
 level();
 
 // 3 Wunsch

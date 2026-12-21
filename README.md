@@ -8,7 +8,7 @@ Weihnachtliche Lernseite zur Cäsar-Verschlüsselung für Informatik in Klasse 6
 
 Online: https://loew-gsa.github.io/weihnachts-caesar/
 
-Eine einzige HTML-Datei, läuft offline, lädt keine externen Ressourcen und speichert nichts. Impressum und Datenschutz: [impressum.html](impressum.html)
+Eine einzige HTML-Datei, läuft offline, lädt keine externen Ressourcen und speichert nur den Spielstand lokal im Browser. Impressum und Datenschutz: [impressum.html](impressum.html)
 
 ## Lizenz
 
